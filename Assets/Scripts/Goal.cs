@@ -1,0 +1,28 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Goal : MonoBehaviour
+{
+
+    public bool player1Goal;
+    public GameManager gameManager;
+
+    
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Ball"))
+        {
+            if (player1Goal)
+            {
+                gameManager.GetComponent<GameManager>().Player1Score();
+                //GetComponent<GameManager>().Player1Score(); == Null
+            }
+            else
+            {
+                gameManager.GetComponent<GameManager>().Player2Score();
+
+            }
+        }
+    }
+}
